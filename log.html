@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>OTP Generator with Gmail</title>
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .box {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            text-align: center;
+            width: 320px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        #otp {
+            font-size: 28px;
+            font-weight: bold;
+            color: #4f46e5;
+            letter-spacing: 3px;
+            margin: 10px 0;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px;
+            width: 100%;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            background: #4f46e5;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #3730a3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>OTP Generator</h2>
+
+    <input type="email" id="email" placeholder="Enter your Gmail" required>
+
+    <div id="otp">----</div>
+
+    <button onclick="generateAndSendOTP()">Generate & Send OTP</button>
+</div>
+
+<script>
+    (function(){
+        emailjs.init("YOUR_PUBLIC_KEY"); // 🔴 Put your EmailJS Public Key here
+    })();
+
+    function generateAndSendOTP() {
+        let email = document.getElementById("email").value;
+
+        if(email === "") {
+            alert("Please enter your Gmail address");
+            return;
+        }
+
+        let otp = Math.floor(100000 + Math.random() * 900000);
+        document.getElementById("otp").innerText = otp;
+
+        let params = {
+            to_email: email,
+            otp: otp
+        };
+
+        emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", params)
+            .then(function(response) {
+                alert("OTP sent to your Gmail successfully!");
+            }, function(error) {
+                alert("Failed to send OTP. Try again!");
+                console.log(error);
+            });
+    }
+</script>
+
+</body>
+</html>
